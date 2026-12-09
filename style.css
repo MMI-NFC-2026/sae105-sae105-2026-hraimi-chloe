@@ -1,0 +1,212 @@
+[data-theme="Mode 1"] {
+  /* color */
+  --cadre-card: #cfc3ad;
+  --call-to-action: #b93e12;
+  --filtre-claire: #f5d3bc;
+  --filtre-foncé: #66220a;
+  --général-fond: #f4eee3;
+  --général-texte: #5b564d;
+  --général-titre: #1f1e1b;
+  --général-footer: #1d2b24;
+
+  /* number */
+  --espace-xs: 0.5rem;
+  --espace-s: 0.75rem;
+  --espace-m: 1rem;
+  --espace-l: 1.5rem;
+  --espace-xl: 2rem;
+  --espace-2xl: 3rem;
+  --typographie-taille-xs: 0.75rem;
+  --typographie-taille-s: 0.875rem;
+  --typographie-taille-l: 1.25rem;
+  --typographie-taille-2xl: 2.5rem; /* 40px */
+
+  /* string */
+  --typographie-texte-normal: Atkinson Hyperlegible Next;
+  --typographie-titre: Bricolage Grotesque;
+}
+
+body {
+  margin: 0;
+  background-color: var(--général-fond);
+  color: var(--général-titre);
+  font-family: var(--typographie-texte-normal), sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espace-m);
+  background-color: var(--général-fond);
+  border-bottom: 1px solid var(--cadre-card);
+}
+
+.header__marque {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  text-decoration: none;
+  color: var(--général-titre);
+}
+
+.header__logo {
+  display: block;
+  width: var(--espace-l);
+  height: auto;
+}
+
+.header__titre {
+  font-family: var(--typographie-titre), sans-serif;
+  font-weight: 600;
+  font-size: var(--typographie-taille-l);
+  line-height: 1.25;
+}
+
+.burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.burger img {
+  display: block;
+  width: var(--espace-l);
+  height: auto;
+}
+
+h1 {
+  font-family: var(--typographie-titre), sans-serif;
+  font-weight: 800; /* ExtraBold */
+  font-size: var(--typographie-taille-2xl); 
+  line-height: 1.05;
+  color: var(--général-titre);
+}
+
+h2,
+h3,
+.header__titre {
+  font-family: var(--typographie-titre), sans-serif;
+}
+
+/* Cache le menu tant qu'il est fermé */
+.menu:not(:popover-open) {
+  display: none;
+}
+
+/* Tiroir plein écran quand il est ouvert */
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xl);
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: var(--espace-m);
+  border: 0;
+  background-color: var(--général-titre);
+  color: var(--général-fond);
+}
+
+.menu__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu__marque .header__titre {
+  color: var(--général-fond);
+}
+
+/* invert(1) = icone clair sur footer sombre */
+.menu__marque .header__logo,
+.menu__close img {
+  filter: brightness(0) invert(1);
+}
+
+.menu__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu__liste a {
+  font-family: var(--typographie-titre), sans-serif;
+  font-size: var(--typographie-taille-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  color: var(--général-fond);
+}
+
+.menu__liste a:hover,
+.menu__liste a[aria-current="page"] {
+  color: var(--filtre-claire);
+}
+
+.footer {
+  background-color: var(--général-footer);
+  color: var(--général-fond);
+  padding-block: var(--espace-2xl);
+  font-size: var(--typographie-taille-s);
+}
+
+.footer__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+}
+
+.footer__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  margin: 0;
+  font-family: var(--typographie-titre), sans-serif;
+  font-size: var(--typographie-taille-l);
+  font-weight: 700;
+  color: var(--général-fond);
+}
+
+.footer__logo {
+  width: var(--espace-l);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.footer__infos p,
+.footer__contact p {
+  margin: 0 0 var(--espace-xs) 0;
+}
+
+.footer a {
+  color: var(--général-fond);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--filtre-claire);
+  text-decoration: underline;
+}
+
+.footer__liens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer__copyright {
+  margin: 0;
+  font-size: var(--typographie-taille-xs);
+  color: var(--cadre-card);
+}
