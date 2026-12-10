@@ -26,6 +26,19 @@
   --typographie-titre: Bricolage Grotesque;
 }
 
+.bandeau-annonce {
+  background-color: var(--filtre-claire);
+  color: var(--général-titre);
+  padding-block: var(--espace-s);
+  font-size: var(--typographie-taille-s);
+  border-bottom: 1px solid var(--cadre-card);
+}
+
+.bandeau-annonce p {
+  margin: 0;
+  font-weight: 600;
+}
+
 body {
   margin: 0;
   background-color: var(--général-fond);
