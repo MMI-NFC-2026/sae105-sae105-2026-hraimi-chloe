@@ -26,6 +26,67 @@
   --typographie-titre: Bricolage Grotesque;
 }
 
+/* Base & typographie */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--général-fond);
+  color: var(--général-titre);
+  font-family: var(--typographie-texte-normal), sans-serif;
+}
+
+h1 {
+  font-family: var(--typographie-titre), sans-serif;
+  font-weight: 800; /* ExtraBold */
+  font-size: var(--typographie-taille-2xl);
+  line-height: 1.05;
+  color: var(--général-titre);
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: var(--espace-m);
+  font-family: var(--typographie-titre), sans-serif;
+  font-size: var(--typographie-taille-l);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--général-titre);
+}
+
+h3,
+.header__titre {
+  font-family: var(--typographie-titre), sans-serif;
+}
+
+h3 {
+  margin: 0;
+  font-size: var(--typographie-taille-l);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--général-titre);
+}
+
+p {
+  color: var(--général-texte);
+  line-height: 1.5;
+}
+
+/* Conteneur & sections */
+.conteneur {
+  width: min(100% - var(--espace-l), 72rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--espace-xl);
+}
+
+/* Bandeau d'annonce */
 .bandeau-annonce {
   background-color: var(--filtre-claire);
   color: var(--général-titre);
@@ -37,15 +98,10 @@
 .bandeau-annonce p {
   margin: 0;
   font-weight: 600;
-}
-
-body {
-  margin: 0;
-  background-color: var(--général-fond);
   color: var(--général-titre);
-  font-family: var(--typographie-texte-normal), sans-serif;
 }
 
+/* En-tête & menu tiroir */
 .header {
   display: flex;
   align-items: center;
@@ -70,7 +126,6 @@ body {
 }
 
 .header__titre {
-  font-family: var(--typographie-titre), sans-serif;
   font-weight: 600;
   font-size: var(--typographie-taille-l);
   line-height: 1.25;
@@ -90,20 +145,6 @@ body {
   display: block;
   width: var(--espace-l);
   height: auto;
-}
-
-h1 {
-  font-family: var(--typographie-titre), sans-serif;
-  font-weight: 800; /* ExtraBold */
-  font-size: var(--typographie-taille-2xl); 
-  line-height: 1.05;
-  color: var(--général-titre);
-}
-
-h2,
-h3,
-.header__titre {
-  font-family: var(--typographie-titre), sans-serif;
 }
 
 /* Cache le menu tant qu'il est fermé */
@@ -135,7 +176,7 @@ h3,
   color: var(--général-fond);
 }
 
-/* invert(1) = icone clair sur footer sombre */
+/* invert(1) = icône claire sur fond sombre */
 .menu__marque .header__logo,
 .menu__close img {
   filter: brightness(0) invert(1);
@@ -164,6 +205,277 @@ h3,
   color: var(--filtre-claire);
 }
 
+/* Fil d'Ariane */
+.fil-ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-xs);
+  list-style: none;
+  margin: 0 0 var(--espace-m) 0;
+  padding: 0;
+  font-size: var(--typographie-taille-s);
+  color: var(--général-texte);
+}
+
+.fil-ariane li + li::before {
+  content: "/";
+  margin-right: var(--espace-xs);
+  color: var(--général-texte);
+}
+
+.fil-ariane a {
+  color: var(--général-texte);
+  text-decoration: none;
+}
+
+.fil-ariane a:hover {
+  text-decoration: underline;
+  color: var(--général-titre);
+}
+
+/* Formulaires & filtres */
+.formulaire-filtres {
+  margin-block: var(--espace-l);
+}
+
+.formulaire-filtres fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin: 0;
+  padding: var(--espace-m);
+  border: 1px solid var(--cadre-card);
+  border-radius: var(--espace-xs);
+}
+
+.formulaire-filtres legend {
+  padding-inline: var(--espace-xs);
+  font-weight: 700;
+  color: var(--général-titre);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.champ label {
+  font-size: var(--typographie-taille-s);
+  font-weight: 600;
+  color: var(--général-titre);
+}
+
+.champ select,
+.champ input,
+.champ textarea {
+  padding: var(--espace-xs) var(--espace-s);
+  font-family: var(--typographie-texte-normal), sans-serif;
+  font-size: 1rem;
+  color: var(--général-titre);
+  background-color: var(--général-fond);
+  border: 1px solid var(--cadre-card);
+  border-radius: var(--espace-xs);
+}
+
+/* Boutons */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-s) var(--espace-l);
+  background-color: var(--call-to-action);
+  color: var(--général-fond);
+  font-family: var(--typographie-texte-normal), sans-serif;
+  font-size: var(--typographie-taille-s);
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Grille et cartes de jeux */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-l);
+  margin-top: var(--espace-m);
+}
+
+@media (min-width: 48rem) {
+  .grille-cartes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .grille-cartes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.carte {
+  background-color: var(--général-fond);
+  border: 1px solid var(--cadre-card);
+  border-radius: var(--espace-xs);
+  overflow: hidden;
+}
+
+.carte-lien {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: var(--général-titre);
+}
+
+.carte-lien:hover h3 {
+  color: var(--call-to-action);
+}
+
+/* Visuel et teinte rougeâtre de la maquette */
+.image-filtre {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--filtre-foncé); /* Remplace les noirs par #66220a */
+}
+
+.image-filtre img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+  mix-blend-mode: lighten; /* Éclaircit le fond bordeaux avec les lumières de la photo */
+}
+
+.image-filtre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--filtre-claire); /* Teinte les blancs en #f5d3bc */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.carte-corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-xs);
+  padding: var(--espace-m);
+}
+
+/* Étiquette (COOPÉRATIF, STRATÉGIE...) */
+.etiquette {
+  display: inline-block;
+  padding: 0.25rem var(--espace-s);
+  background-color: var(--filtre-claire);
+  color: var(--général-titre);
+  font-size: var(--typographie-taille-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+}
+
+/* Lignes d'infos dans la carte */
+.carte-infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  list-style: none;
+  margin: var(--espace-xs) 0 0 0;
+  padding: 0;
+  font-size: var(--typographie-taille-s);
+  color: var(--général-texte);
+}
+
+/* Fiche jeu (Archipel / Lanterne) */
+.fiche-visuel {
+  margin: var(--espace-l) 0;
+}
+
+.fiche-visuel figcaption {
+  margin-top: var(--espace-xs);
+  font-size: var(--typographie-taille-s);
+  color: var(--général-texte);
+}
+
+.fiche-caracteristiques {
+  display: grid;
+  gap: var(--espace-m);
+  margin: var(--espace-l) 0;
+  padding: var(--espace-l);
+  background-color: var(--filtre-claire);
+  border-radius: var(--espace-xs);
+}
+
+.fiche-caracteristiques dt {
+  font-size: var(--typographie-taille-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--général-texte);
+}
+
+.fiche-caracteristiques dd {
+  margin: 0.25rem 0 0 0;
+  font-weight: 700;
+  color: var(--général-titre);
+}
+
+.liste-atouts,
+.liste-equipe,
+.infos-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grille-galerie .image-filtre {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px; /* ou var(--espace-s) qui vaut 0.75rem = 12px */
+  overflow: hidden;
+}
+
+.grille-galerie .image-filtre img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.grille-partenaires {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-m);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.temoignage {
+  margin: 0;
+  padding: var(--espace-l);
+  background-color: var(--général-footer);
+  color: var(--général-fond);
+  border-radius: var(--espace-xs);
+}
+
+.temoignage p,
+.temoignage footer {
+  color: inherit;
+}
+
+/* Pied de page */
 .footer {
   background-color: var(--général-footer);
   color: var(--général-fond);
@@ -197,6 +509,7 @@ h3,
 .footer__infos p,
 .footer__contact p {
   margin: 0 0 var(--espace-xs) 0;
+  color: var(--général-fond);
 }
 
 .footer a {

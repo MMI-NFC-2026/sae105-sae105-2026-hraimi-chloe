@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="Mode 1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanterne — Le Dé Rouge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="header__marque" href="index.html">
+      <img class="header__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
+      <span class="header__titre">Le Dé Rouge</span>
+    </a>
+
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
+      <img src="icones/icône/menu.svg" alt="">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <div class="menu__entete">
+        <a class="header__marque menu__marque" href="index.html">
+          <img class="header__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
+          <span class="header__titre">Le Dé Rouge</span>
+        </a>
+
+        <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
+          <img src="icones/icône/fermer.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+
+      <ul class="menu__liste">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="jeux.html" aria-current="page">Les jeux</a></li>
+        <li><a href="la-ludotheque.html">La ludothèque</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section fiche-jeu">
+      <div class="conteneur">
+        <!-- FIL D'ARIANE -->
+        <nav class="fil-ariane" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="jeux.html">Les jeux</a></li>
+            <li aria-current="page">Lanterne</li>
+          </ol>
+        </nav>
+
+        <!-- EN-TÊTE DU JEU -->
+        <span class="etiquette">Coopératif</span>
+        <h1>Lanterne</h1>
+        <p class="chapo">Une nuit de tempête, un phare éteint&nbsp;: ensemble, vous devez rallumer la lanterne avant que les bateaux ne s’échouent. On gagne ou on perd tous ensemble.</p>
+
+        <!-- VISUEL PRINCIPAL & LÉGENDE -->
+        <figure class="fiche-visuel">
+          <div class="image-filtre">
+            <img src="medias/item-1-lanterne.jpg" alt="Une partie à plusieurs autour d’une grande table">
+          </div>
+          <figcaption>Une partie de Lanterne&nbsp;: autour de la table, personne ne joue contre personne.</figcaption>
+        </figure>
+
+        <!-- CARACTÉRISTIQUES -->
+        <dl class="fiche-caracteristiques">
+          <div>
+            <dt>Joueurs</dt>
+            <dd>2 à 5</dd>
+          </div>
+          <div>
+            <dt>Âge</dt>
+            <dd>dès 8 ans</dd>
+          </div>
+          <div>
+            <dt>Durée</dt>
+            <dd>45 minutes</dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd>coopératif</dd>
+          </div>
+          <div>
+            <dt>Disponibilité</dt>
+            <dd>2 exemplaires, 1 disponible</dd>
+          </div>
+        </dl>
+
+        <a href="contact.html" class="bouton">Réserver ce jeu</a>
+
+        <!-- POURQUOI ON L'AIME -->
+        <section class="section">
+          <h2>Pourquoi on l’aime</h2>
+          <ul class="liste-atouts">
+            <li>Personne ne reste sur le côté&nbsp;: chacun a un rôle</li>
+            <li>Les règles s’expliquent en cinq minutes</li>
+            <li>Trois niveaux de difficulté, pour rejouer longtemps</li>
+            <li>Idéal pour jouer avec des enfants sans les laisser gagner</li>
+          </ul>
+        </section>
+
+        <!-- CONSEIL DE LA LUDOTHÉCAIRE -->
+        <section class="section">
+          <h2>Le conseil de la ludothécaire</h2>
+          <p>Commencez au niveau «&nbsp;brise légère&nbsp;»&nbsp;: la tempête arrive bien assez vite.</p>
+        </section>
+
+        <!-- EN IMAGES -->
+        <section class="section">
+          <h2>En images</h2>
+          <div class="grille-galerie">
+            <figure class="image-filtre">
+              <img src="medias/fiche-1-galerie-1.jpg" alt="Une famille qui joue autour d’une table">
+            </figure>
+            <figure class="image-filtre">
+              <img src="medias/fiche-1-galerie-2.jpg" alt="Des pions en bois en gros plan">
+            </figure>
+          </div>
+        </section>
+
+        <!-- UN AUTRE JEU ? -->
+        <section class="section">
+          <h2>Un autre jeu&nbsp;?</h2>
+          <article class="carte">
+            <a href="archipel.html" class="carte-lien">
+              <div class="image-filtre">
+                <img src="medias/item-4-archipel.jpg" alt="Une carte maritime parcourue de routes">
+              </div>
+              <div class="carte-corps">
+                <span class="etiquette">Stratégie</span>
+                <h3>Archipel</h3>
+                <ul class="carte-infos">
+                  <li>2 à 4 joueurs · dès 12 ans</li>
+                  <li>1 h 30</li>
+                </ul>
+              </div>
+            </a>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="conteneur footer__contenu">
+      <p class="footer__titre">
+        <img class="footer__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
+        <span>Le Dé Rouge</span>
+      </p>
+
+      <div class="footer__infos">
+        <p><strong>Ludothèque associative</strong></p>
+        <p>7 place des Halles, 25400 Audincourt</p>
+        <p>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h · dimanche 14 h – 18 h</p>
+      </div>
+
+      <div class="footer__contact">
+        <p><a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></p>
+        <p><a href="tel:+33353010033">03 53 01 00 33</a></p>
+      </div>
+
+      <nav aria-label="Navigation pied de page">
+        <ul class="footer__liens">
+          <li><a href="jeux.html">Les jeux</a></li>
+          <li><a href="la-ludotheque.html">La ludothèque</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer__copyright">© 2027 Le Dé Rouge — association loi 1901</p>
+    </div>
+  </footer>
+
+</body>
+</html>
