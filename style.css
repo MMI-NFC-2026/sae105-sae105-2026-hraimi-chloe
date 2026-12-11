@@ -475,6 +475,20 @@ p {
   color: inherit;
 }
 
+/* carte */
+.plan-acces {
+  margin: var(--espace-l) 0 0 0;
+}
+
+.plan-acces img {
+  display: block;
+  width: 321px;
+  max-width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: var(--espace-xs);
+}
+
 /* Pied de page */
 .footer {
   background-color: var(--général-footer);
