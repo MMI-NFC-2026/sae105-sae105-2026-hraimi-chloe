@@ -147,12 +147,12 @@ p {
   height: auto;
 }
 
-/* Cache le menu tant qu'il est fermé */
+/* Cache menu tant si fermé */
 .menu:not(:popover-open) {
   display: none;
 }
 
-/* Tiroir plein écran quand il est ouvert */
+/* Tiroir plein écran quand ouvert */
 .menu:popover-open {
   display: flex;
   flex-direction: column;
@@ -306,9 +306,28 @@ p {
 }
 
 @media (min-width: 48rem) {
-  .grille-cartes {
-    grid-template-columns: repeat(2, 1fr);
+  .grille-partenaires {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espace-l);
   }
+}
+
+.carte-partenaire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espace-xs);
+  min-width: 0;
+}
+
+.carte-partenaire img,
+.carte-partenaire__logo {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: 110px;
+  object-fit: contain;
 }
 
 @media (min-width: 64rem) {
@@ -336,11 +355,11 @@ p {
   color: var(--call-to-action);
 }
 
-/* Visuel et teinte rougeâtre de la maquette */
+/* filtre rouge et beige maquette */
 .image-filtre {
   position: relative;
   overflow: hidden;
-  background-color: var(--filtre-foncé); /* Remplace les noirs par #66220a */
+  background-color: var(--filtre-foncé); 
 }
 
 .image-filtre img {
@@ -349,14 +368,14 @@ p {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   filter: grayscale(100%) contrast(1.1);
-  mix-blend-mode: lighten; /* Éclaircit le fond bordeaux avec les lumières de la photo */
+  mix-blend-mode: lighten; 
 }
 
 .image-filtre::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: var(--filtre-claire); /* Teinte les blancs en #f5d3bc */
+  background-color: var(--filtre-claire); 
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -441,7 +460,7 @@ p {
 
 .grille-galerie .image-filtre {
   aspect-ratio: 1 / 1;
-  border-radius: 12px; /* ou var(--espace-s) qui vaut 0.75rem = 12px */
+  border-radius: 12px; 
   overflow: hidden;
 }
 
@@ -455,8 +474,10 @@ p {
 
 .grille-partenaires {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--espace-m);
+  align-items: start;
+  justify-items: center;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -475,7 +496,28 @@ p {
   color: inherit;
 }
 
-/* carte */
+/* Champ checkbox RGPD + case à cocher*/
+
+.champ--checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; /* ou center si tu préfères centré verticalement */
+  gap: var(--espace-xs);
+}
+
+.champ--checkbox input[type="checkbox"] {
+  width: auto;
+  margin: 0.25rem 0 0 0;
+  flex-shrink: 0; /* empêche la case de s'écraser si la phrase est longue */
+}
+
+.champ--checkbox label {
+  margin: 0;
+  font-size: var(--typographie-taille-xs); /* optionnel : affine la taille du texte RGPD */
+  line-height: 1.4;
+}
+
+/* carte plan */
 .plan-acces {
   margin: var(--espace-l) 0 0 0;
 }
@@ -520,10 +562,21 @@ p {
   filter: brightness(0) invert(1);
 }
 
+.footer__icone {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .footer__infos p,
 .footer__contact p {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
   margin: 0 0 var(--espace-xs) 0;
   color: var(--général-fond);
+  line-height: 1.2;
 }
 
 .footer a {
@@ -534,6 +587,10 @@ p {
 .footer a:hover {
   color: var(--filtre-claire);
   text-decoration: underline;
+}
+
+.footer__contact a {
+  line-height: 1.2;
 }
 
 .footer__liens {
