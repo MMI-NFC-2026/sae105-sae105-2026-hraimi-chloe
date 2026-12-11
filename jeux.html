@@ -5,53 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les jeux — Le Dé Rouge</title>
 
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- EN-TÊTE (commun à toutes les pages) -->
   <header class="header">
-  <a class="header__marque" href="index.html">
-    <img class="header__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
-    <span class="header__titre">Le Dé Rouge</span>
-  </a>
+    <a class="header__marque" href="index.html">
+      <img class="header__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
+      <span class="header__titre">Le Dé Rouge</span>
+    </a>
 
-  <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
-    <img src="icones/icône/menu.svg" alt="">
-  </button>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu">
+      <img src="icones/icône/menu.svg" alt="">
+    </button>
 
-  <nav class="menu" id="menu" popover aria-label="Menu principal">
-    <div class="menu__entete">
-      <a class="header__marque menu__marque" href="index.html">
-        <img class="header__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
-        <span class="header__titre">Le Dé Rouge</span>
-      </a>
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <div class="menu__entete">
+        <a class="header__marque menu__marque" href="index.html">
+          <img class="header__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
+          <span class="header__titre">Le Dé Rouge</span>
+        </a>
 
-      <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
-        <img src="icones/icône/fermer.svg" alt="" aria-hidden="true">
-      </button>
-    </div>
+        <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
+          <img src="icones/icône/fermer.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
 
-    <ul class="menu__liste">
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="jeux.html" aria-current="page">Les jeux</a></li>
-      <li><a href="lanterne.html">La lanterne</a></li>
-      <li><a href="archipel.html">Archipel</a></li>
-      <li><a href="la-ludotheque.html">La ludothèque</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-</header>
+      <ul class="menu__liste">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="jeux.html" aria-current="page">Les jeux</a></li>
+        <li><a href="lanterne.html">La lanterne</a></li>
+        <li><a href="archipel.html">Archipel</a></li>
+        <li><a href="la-ludotheque.html">La ludothèque</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main>
     <section class="section">
       <div class="conteneur">
-        <!-- FIL D'ARIANE -->
         <nav class="fil-ariane" aria-label="Fil d’Ariane">
           <ol>
             <li><a href="index.html">Accueil</a></li>
@@ -59,11 +56,9 @@
           </ol>
         </nav>
 
-        <!-- head -->
         <h1>Les jeux</h1>
         <p class="intro">Plus de 800 jeux à emprunter&nbsp;: en voici une sélection. Le catalogue complet se consulte sur place.</p>
 
-        <!-- FORMULAIRE DE FILTRES -->
         <form class="formulaire-filtres" method="get" action="jeux.html">
           <fieldset>
             <legend>Filtrer les jeux</legend>
@@ -93,153 +88,167 @@
           </fieldset>
         </form>
 
-        <!-- LISTE 6 CARTES -->
-        <h2>6 jeux sélectionnés</h2>
+        <!-- CARROUSEL : 6 JEUX SÉLECTIONNÉS -->
+        <div class="carrousel">
+          <div class="carrousel__entete">
+            <h2>6 jeux sélectionnés</h2>
+            <div class="carrousel__controles">
+              <button type="button" class="bouton carrousel__btn carrousel__btn--prev" aria-label="Jeu précédent">
+                Précédent
+              </button>
+              <button type="button" class="bouton carrousel__btn carrousel__btn--next" aria-label="Jeu suivant">
+                Suivant
+              </button>
+            </div>
+          </div>
 
-        <div class="grille-cartes">
-          <!-- Carte 1 : Lanterne -->
-          <article class="carte">
-            <a href="lanterne.html" class="carte-lien">
-              <div class="image-filtre">
-                <img src="medias/item-1-lanterne.jpg" alt="Une partie à plusieurs autour d’une grande table">
-              </div>
-              <div class="carte-corps">
-                <span class="etiquette">Coopératif</span>
-                <h3>Lanterne</h3>
-                <ul class="carte-infos">
-                  <li>2 à 5 joueurs · dès 8 ans</li>
-                  <li>45 min</li>
-                </ul>
-              </div>
-            </a>
-          </article>
+          <div class="carrousel__piste" tabindex="0">
+            <!-- Carte 1 : Lanterne -->
+            <article class="carte carrousel__slide">
+              <a href="lanterne.html" class="carte-lien">
+                <div class="image-filtre">
+                  <img src="medias/item-1-lanterne.jpg" alt="Une partie à plusieurs autour d’une grande table">
+                </div>
+                <div class="carte-corps">
+                  <span class="etiquette">Coopératif</span>
+                  <h3>Lanterne</h3>
+                  <ul class="carte-infos">
+                    <li>2 à 5 joueurs · dès 8 ans</li>
+                    <li>45 min</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
 
-          <!-- Carte 2 : Mots en fuite -->
-          <article class="carte">
-            <a href="jeux.html" class="carte-lien">
-              <div class="image-filtre">
-                <img src="medias/item-2-mots-en-fuite.jpg" alt="Des cartes à jouer étalées, des rires">
-              </div>
-              <div class="carte-corps">
-                <span class="etiquette">Ambiance</span>
-                <h3>Mots en fuite</h3>
-                <ul class="carte-infos">
-                  <li>4 à 10 joueurs · dès 10 ans</li>
-                  <li>20 min</li>
-                </ul>
-              </div>
-            </a>
-          </article>
+            <!-- Carte 2 : Mots en fuite -->
+            <article class="carte carrousel__slide">
+              <a href="jeux.html" class="carte-lien">
+                <div class="image-filtre">
+                  <img src="medias/item-2-mots-en-fuite.jpg" alt="Des cartes à jouer étalées, des rires">
+                </div>
+                <div class="carte-corps">
+                  <span class="etiquette">Ambiance</span>
+                  <h3>Mots en fuite</h3>
+                  <ul class="carte-infos">
+                    <li>4 à 10 joueurs · dès 10 ans</li>
+                    <li>20 min</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
 
-          <!-- Carte 3 : Les Petits Bâtisseurs -->
-          <article class="carte">
-            <a href="jeux.html" class="carte-lien">
-              <div class="image-filtre">
-                <img src="medias/item-3-les-petits-batisseurs.jpg" alt="Des blocs de bois colorés">
-              </div>
-              <div class="carte-corps">
-                <span class="etiquette">Famille</span>
-                <h3>Les Petits Bâtisseurs</h3>
-                <ul class="carte-infos">
-                  <li>2 à 4 joueurs · dès 6 ans</li>
-                  <li>30 min</li>
-                </ul>
-              </div>
-            </a>
-          </article>
+            <!-- Carte 3 : Les Petits Bâtisseurs -->
+            <article class="carte carrousel__slide">
+              <a href="jeux.html" class="carte-lien">
+                <div class="image-filtre">
+                  <img src="medias/item-3-les-petits-batisseurs.jpg" alt="Des blocs de bois colorés">
+                </div>
+                <div class="carte-corps">
+                  <span class="etiquette">Famille</span>
+                  <h3>Les Petits Bâtisseurs</h3>
+                  <ul class="carte-infos">
+                    <li>2 à 4 joueurs · dès 6 ans</li>
+                    <li>30 min</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
 
-          <!-- Carte 4 : Archipel -->
-          <article class="carte">
-            <a href="archipel.html" class="carte-lien">
-              <div class="image-filtre">
-                <img src="medias/item-4-archipel.jpg" alt="Une carte maritime parcourue de routes">
-              </div>
-              <div class="carte-corps">
-                <span class="etiquette">Stratégie</span>
-                <h3>Archipel</h3>
-                <ul class="carte-infos">
-                  <li>2 à 4 joueurs · dès 12 ans</li>
-                  <li>1 h 30</li>
-                </ul>
-              </div>
-            </a>
-          </article>
+            <!-- Carte 4 : Archipel -->
+            <article class="carte carrousel__slide">
+              <a href="archipel.html" class="carte-lien">
+                <div class="image-filtre">
+                  <img src="medias/item-4-archipel.jpg" alt="Une carte maritime parcourue de routes">
+                </div>
+                <div class="carte-corps">
+                  <span class="etiquette">Stratégie</span>
+                  <h3>Archipel</h3>
+                  <ul class="carte-infos">
+                    <li>2 à 4 joueurs · dès 12 ans</li>
+                    <li>1 h 30</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
 
-          <!-- Carte 5 : Tchou-tchou -->
-          <article class="carte">
-            <a href="jeux.html" class="carte-lien">
-              <div class="image-filtre">
-                <img src="medias/item-5-tchou-tchou.jpg" alt="Des dés et des pions colorés">
-              </div>
-              <div class="carte-corps">
-                <span class="etiquette">Famille</span>
-                <h3>Tchou-tchou</h3>
-                <ul class="carte-infos">
-                  <li>2 à 5 joueurs · dès 7 ans</li>
-                  <li>40 min</li>
-                </ul>
-              </div>
-            </a>
-          </article>
+            <!-- Carte 5 : Tchou-tchou -->
+            <article class="carte carrousel__slide">
+              <a href="jeux.html" class="carte-lien">
+                <div class="image-filtre">
+                  <img src="medias/item-5-tchou-tchou.jpg" alt="Des dés et des pions colorés">
+                </div>
+                <div class="carte-corps">
+                  <span class="etiquette">Famille</span>
+                  <h3>Tchou-tchou</h3>
+                  <ul class="carte-infos">
+                    <li>2 à 5 joueurs · dès 7 ans</li>
+                    <li>40 min</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
 
-          <!-- Carte 6 : Duel -->
-          <article class="carte">
-            <a href="jeux.html" class="carte-lien">
-              <div class="image-filtre">
-                <img src="medias/item-6-duel.jpg" alt="Deux joueurs face à face, un jeu entre eux">
-              </div>
-              <div class="carte-corps">
-                <span class="etiquette">Stratégie</span>
-                <h3>Duel</h3>
-                <ul class="carte-infos">
-                  <li>2 joueurs · dès 10 ans</li>
-                  <li>15 min</li>
-                </ul>
-              </div>
-            </a>
-          </article>
+            <!-- Carte 6 : Duel -->
+            <article class="carte carrousel__slide">
+              <a href="jeux.html" class="carte-lien">
+                <div class="image-filtre">
+                  <img src="medias/item-6-duel.jpg" alt="Deux joueurs face à face, un jeu entre eux">
+                </div>
+                <div class="carte-corps">
+                  <span class="etiquette">Stratégie</span>
+                  <h3>Duel</h3>
+                  <ul class="carte-infos">
+                    <li>2 joueurs · dès 10 ans</li>
+                    <li>15 min</li>
+                  </ul>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="carrousel__points" role="tablist" aria-label="Choisir un jeu"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- footer -->
-<footer class="footer">
-  <div class="conteneur footer__contenu">
-    <p class="footer__titre">
-      <img class="footer__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
-      <span>Le Dé Rouge</span>
-    </p>
+  <footer class="footer">
+    <div class="conteneur footer__contenu">
+      <p class="footer__titre">
+        <img class="footer__logo" src="icones/icône/hexagon.svg" alt="" aria-hidden="true">
+        <span>Le Dé Rouge</span>
+      </p>
 
-    <div class="footer__infos">
-      <p><strong>Ludothèque associative</strong></p>
-      <p>7 place des Halles, 25400 Audincourt</p>
-      <p>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h · dimanche 14 h – 18 h</p>
-    </div>
-
-    <div class="footer__contact">
-       <p>
-        <img class="footer__icone" src="icones/icône/courriel.svg" alt="" aria-hidden="true">
-        <a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a>
-       </p>
-       <p>
-        <img class="footer__icone" src="icones/icône/telephone.svg" alt="" aria-hidden="true">
-        <a href="tel:+33353010033">03 53 01 00 33</a>
-       </p>
+      <div class="footer__infos">
+        <p><strong>Ludothèque associative</strong></p>
+        <p>7 place des Halles, 25400 Audincourt</p>
+        <p>mercredi 14 h – 19 h · vendredi 17 h – 23 h · samedi 10 h – 18 h · dimanche 14 h – 18 h</p>
       </div>
 
-    <nav aria-label="Navigation pied de page">
-      <ul class="footer__liens">
-        <li><a href="jeux.html">Les jeux</a></li>
-        <li><a href="la-ludotheque.html">La ludothèque</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-      </ul>
-    </nav>
+      <div class="footer__contact">
+        <p>
+          <img class="footer__icone" src="icones/icône/courriel.svg" alt="" aria-hidden="true">
+          <a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a>
+        </p>
+        <p>
+          <img class="footer__icone" src="icones/icône/telephone.svg" alt="" aria-hidden="true">
+          <a href="tel:+33353010033">03 53 01 00 33</a>
+        </p>
+      </div>
 
-    <p class="footer__copyright">© 2027 Le Dé Rouge — association loi 1901</p>
-  </div>
-</footer>
+      <nav aria-label="Navigation pied de page">
+        <ul class="footer__liens">
+          <li><a href="jeux.html">Les jeux</a></li>
+          <li><a href="la-ludotheque.html">La ludothèque</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
 
+      <p class="footer__copyright">© 2027 Le Dé Rouge — association loi 1901</p>
+    </div>
+  </footer>
+
+  <script src="src/js/carrousel.js" defer></script>
 </body>
 </html>
